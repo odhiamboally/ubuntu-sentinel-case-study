@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designing Ubuntu Sentinel: Architecture Decisions and Lessons Learned</title>
+  <meta name="description" content="A public no-source-code architecture case study for Ubuntu Sentinel: architecture, stack, decisions, screenshots, and lessons learned.">
+  <style>
+    :root {
+      --ink: #151515;
+      --muted: #5b5f63;
+      --paper: #fbfaf7;
+      --panel: #ffffff;
+      --line: #d7d1c8;
+      --red: #c62828;
+      --green: #1e7d55;
+      --gold: #d9a441;
+      --blue: #276fbf;
+      --soft-red: #f7e6e4;
+      --soft-green: #e7f2ec;
+      --soft-gold: #faf0d6;
+      --soft-blue: #e7eff9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Aptos, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+    a { color: var(--red); }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      min-height: 92vh;
+      display: grid;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, rgba(198,40,40,.08), transparent 32%),
+        var(--paper);
+    }
+    .eyebrow {
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1 {
+      max-width: 920px;
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: .95;
+      margin: 0 0 24px;
+      letter-spacing: 0;
+    }
+    .lede {
+      max-width: 760px;
+      font-size: clamp(19px, 2.2vw, 25px);
+      color: #2b2b2b;
+      margin-bottom: 34px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      max-width: 980px;
+    }
+    .signal {
+      min-height: 112px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .signal strong { display: block; font-size: 18px; margin-bottom: 7px; }
+    .signal span { color: var(--muted); font-size: 14px; }
+    main section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    h2 {
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.04;
+      margin: 0 0 18px;
+      letter-spacing: 0;
+    }
+    h3 { font-size: 22px; margin: 0 0 10px; }
+    .section-intro {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 19px;
+      margin: 0 0 34px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: start;
+    }
+    .diagram {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 22px;
+      min-height: 170px;
+    }
+    .card p { color: var(--muted); margin: 0; }
+    .tag {
+      display: inline-block;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      margin: 0 8px 8px 0;
+      background: #fff;
+      color: #2f3437;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .screens {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .shot {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .shot img { display: block; width: 100%; height: auto; }
+    figcaption {
+      padding: 14px 16px;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .decision {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 24px;
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+    }
+    .decision:first-of-type { border-top: 0; }
+    .decision strong { color: var(--red); }
+    .note {
+      background: #151515;
+      color: #fff;
+      border-radius: 8px;
+      padding: 28px;
+    }
+    .note p { color: #ece8df; margin: 0; }
+    footer { padding: 42px 0 60px; color: var(--muted); }
+    @media (max-width: 860px) {
+      .hero-grid, .grid, .screens, .two-col { grid-template-columns: 1fr; }
+      .decision { grid-template-columns: 1fr; gap: 8px; }
+      header { min-height: auto; padding: 90px 0 50px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">Public Case Study • No Source Code Shared</div>
+      <h1>Designing Ubuntu Sentinel: Architecture Decisions and Lessons Learned</h1>
+      <p class="lede">Ubuntu Sentinel is community intelligence infrastructure for transformative peace: a low-bandwidth, validation-gated system that turns community reports into policy-aware accountability outputs.</p>
+      <div class="hero-grid" aria-label="Case study summary">
+        <div class="signal"><strong>Problem</strong><span>Fragmented community testimony rarely becomes accountable institutional evidence.</span></div>
+        <div class="signal"><strong>Architecture</strong><span>USSD, SMS, and web intake flow into an agentic review pipeline.</span></div>
+        <div class="signal"><strong>Governance</strong><span>Community validation controls what can become escalation-ready.</span></div>
+        <div class="signal"><strong>Output</strong><span>Status-aware briefs distinguish draft, follow-up, rejection, and approved cases.</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap two-col">
+        <div>
+          <h2>README Overview</h2>
+          <p class="section-intro">Ubuntu Sentinel is not a reporting dashboard. It is a chain-of-custody design for community voice, structured AI review, human validation, and institution-ready accountability.</p>
+        </div>
+        <div class="note">
+          <p><strong>Public framing:</strong> This case study explains the architecture, tradeoffs, and design decisions behind the platform. It intentionally omits source code, credentials, private repository links, and real community data.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Architecture Diagram</h2>
+        <p class="section-intro">The core decision was to treat intake channels as inputs into one governed case record, then separate agentic drafting from community validation.</p>
+        <img class="diagram" src="assets/architecture.svg" alt="Ubuntu Sentinel architecture diagram">
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Public-Safe Screenshots</h2>
+        <p class="section-intro">These visuals show the product surfaces and interaction model without revealing source code or private repository structure. The reports shown are demo/test data.</p>
+        <div class="screens">
+          <figure class="shot"><img src="assets/ubuntu-sentinel-landing.png" alt="Ubuntu Sentinel landing page"><figcaption>Landing page: community intelligence for accountable peace, with language-first entry points.</figcaption></figure>
+          <figure class="shot"><img src="assets/report-intake.png" alt="Community report intake form"><figcaption>Web intake: region context, issue inference, sensitivity controls, and evidence attachment support.</figcaption></figure>
+          <figure class="shot"><img src="assets/ussd-simulator.png" alt="USSD simulator"><figcaption>USSD simulator: feature-phone style reporting for low-bandwidth contexts.</figcaption></figure>
+          <figure class="shot"><img src="assets/agent-pipeline.png" alt="Agentic accountability pipeline"><figcaption>Agentic pipeline: testimony is structured, compared against public commitments, and prepared for validation.</figcaption></figure>
+          <figure class="shot"><img src="assets/community-reports.png" alt="Community reports operations view"><figcaption>Operations view: report status, urgency, issue type, and explicit view/validate actions.</figcaption></figure>
+          <figure class="shot"><img src="assets/validation-gate.png" alt="Community validation modal"><figcaption>Validation gate: consent, evidence, location confidence, safety, and mandatory validator notes.</figcaption></figure>
+          <figure class="shot"><img src="assets/accountability-brief.png" alt="Validation-backed accountability brief"><figcaption>Accountability brief: status-aware output for responsible partner review and escalation planning.</figcaption></figure>
+          <figure class="shot"><img src="assets/conflict-resilience-map.png" alt="Conflict and resilience map"><figcaption>Dual-zone map: conflict signals appear alongside resilience zones where peace systems are working.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Technology Stack</h2>
+        <p class="section-intro">The stack was chosen around demo reliability, offline tolerance, clean architectural boundaries, and future production maturity.</p>
+        <div>
+          <span class="tag">.NET</span>
+          <span class="tag">ASP.NET Core API</span>
+          <span class="tag">Blazor WebAssembly</span>
+          <span class="tag">MudBlazor</span>
+          <span class="tag">IndexedDB offline queue</span>
+          <span class="tag">SignalR updates</span>
+          <span class="tag">OpenAI-backed pipeline</span>
+          <span class="tag">Deterministic fallback</span>
+          <span class="tag">Public policy corpus</span>
+          <span class="tag">PDF-ready brief output</span>
+          <span class="tag">USSD / SMS / WhatsApp-shaped intake</span>
+          <span class="tag">OpenStreetMap-based zones</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Design Decisions</h2>
+        <div class="decision"><strong>Low-bandwidth first</strong><div>USSD and SMS-shaped intake were treated as first-class product paths, not fallback channels. The web flow supports offline queuing so reports can survive unstable connectivity.</div></div>
+        <div class="decision"><strong>One case record</strong><div>Every channel feeds a structured community intelligence record while preserving original testimony. This avoids losing voice while still making evidence reviewable.</div></div>
+        <div class="decision"><strong>Agentic drafting, not agentic authority</strong><div>The four-stage pipeline structures evidence, compares commitments, reviews safety, and drafts briefs. It does not decide what gets escalated.</div></div>
+        <div class="decision"><strong>Validation as boundary</strong><div>Community validators control approval, rejection, and follow-up. Validation requires notes, safety checks, and consent-aware handling.</div></div>
+        <div class="decision"><strong>Status-aware outputs</strong><div>The system does not produce the same document for every report. Pending, follow-up, rejected, and approved reports produce different accountability outputs.</div></div>
+        <div class="decision"><strong>Demo reliability</strong><div>The AI-backed path has a deterministic fallback so the architecture remains demonstrable even without live provider access.</div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Lessons Learned</h2>
+        <div class="grid">
+          <div class="card"><h3>Architecture is governance</h3><p>Where validation happens matters as much as where inference happens. The validation gate became the product boundary.</p></div>
+          <div class="card"><h3>AI needs status discipline</h3><p>Draft, follow-up, rejection, and approval states keep generated outputs from being mistaken for validated truth.</p></div>
+          <div class="card"><h3>Low bandwidth changes UX</h3><p>Feature-phone and offline paths force simpler language, clearer states, and fewer assumptions about identity or location.</p></div>
+          <div class="card"><h3>Public sources build trust</h3><p>Policy comparison works best when it points to visible rights, commitments, and clauses instead of opaque model reasoning.</p></div>
+          <div class="card"><h3>Maps should show resilience</h3><p>Conflict maps can become extractive. A dual-zone map also makes peace practices and resilience visible.</p></div>
+          <div class="card"><h3>Demos need fallbacks</h3><p>Provider sandboxes, AI keys, and network availability should not be single points of failure in a public showcase.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap two-col">
+        <div>
+          <h2>What I Would Build Next</h2>
+          <p class="section-intro">The production direction is stronger identity and consent lifecycle handling, durable persistence, deeper policy retrieval, provider-verified SMS/USSD/WhatsApp integrations, and audit-ready brief metadata.</p>
+        </div>
+        <div>
+          <h2>What Stays Private</h2>
+          <p class="section-intro">The implementation repository, source code, configuration, provider credentials, deployment settings, and any real community reports are intentionally not part of this public case study.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>Ubuntu Sentinel case study.</strong> Public architecture narrative. No source code shared.
+    </div>
+  </footer>
+</body>
+</html>

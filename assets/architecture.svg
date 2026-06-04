@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-labelledby="title desc">
+  <title id="title">Ubuntu Sentinel architecture diagram</title>
+  <desc id="desc">USSD, SMS, and web reports flow into an intake layer, four accountability agents, a community validation gate, and an accountability brief.</desc>
+  <defs>
+    <marker id="arrow-red" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#c62828"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#1e7d55"/>
+    </marker>
+    <style>
+      .bg { fill: #fbfaf7; }
+      .title { font: 700 34px Aptos, Arial, sans-serif; fill: #151515; }
+      .sub { font: 400 18px Aptos, Arial, sans-serif; fill: #5b5f63; }
+      .box-title { font: 700 22px Aptos, Arial, sans-serif; fill: #151515; }
+      .box-text { font: 400 15px Aptos, Arial, sans-serif; fill: #5b5f63; }
+      .label { font: 700 13px Aptos, Arial, sans-serif; fill: #c62828; letter-spacing: 1px; }
+      .line-red { stroke: #c62828; stroke-width: 3; fill: none; marker-end: url(#arrow-red); }
+      .line-green { stroke: #1e7d55; stroke-width: 3; fill: none; marker-end: url(#arrow-green); }
+      .dash { stroke: #8a8176; stroke-width: 2; stroke-dasharray: 8 8; fill: none; }
+    </style>
+  </defs>
+  <rect class="bg" width="1400" height="820"/>
+  <text x="70" y="72" class="label">UBUNTU SENTINEL</text>
+  <text x="70" y="118" class="title">Architecture: from testimony to accountable output</text>
+  <text x="70" y="150" class="sub">A governed workflow map for low-bandwidth reporting, agentic review, community validation, and brief generation.</text>
+
+  <g transform="translate(70 220)">
+    <rect x="0" y="0" width="180" height="90" rx="10" fill="#e7eff9" stroke="#9cbde5"/>
+    <text x="22" y="34" class="box-title">USSD</text>
+    <text x="22" y="62" class="box-text">Feature-phone path</text>
+  </g>
+  <g transform="translate(280 220)">
+    <rect x="0" y="0" width="180" height="90" rx="10" fill="#e7eff9" stroke="#9cbde5"/>
+    <text x="22" y="34" class="box-title">SMS</text>
+    <text x="22" y="62" class="box-text">Free-text path</text>
+  </g>
+  <g transform="translate(490 220)">
+    <rect x="0" y="0" width="230" height="90" rx="10" fill="#e7eff9" stroke="#9cbde5"/>
+    <text x="22" y="34" class="box-title">Web / Offline PWA</text>
+    <text x="22" y="62" class="box-text">Structured report path</text>
+  </g>
+  <g transform="translate(850 205)">
+    <rect x="0" y="0" width="340" height="120" rx="10" fill="#ffffff" stroke="#c62828" stroke-width="2"/>
+    <text x="24" y="38" class="box-title">Intake Layer</text>
+    <text x="24" y="68" class="box-text">Normalize report, preserve testimony,</text>
+    <text x="24" y="91" class="box-text">tag region and issue hint.</text>
+  </g>
+  <path d="M250 265 H850" class="line-red"/>
+  <path d="M460 265 H850" class="line-red"/>
+  <path d="M720 265 H850" class="line-red"/>
+
+  <g transform="translate(95 430)">
+    <rect x="0" y="0" width="250" height="105" rx="10" fill="#faf0d6" stroke="#e5c36b"/>
+    <text x="24" y="38" class="box-title">Agent 1</text>
+    <text x="24" y="68" class="box-text">Evidence structuring</text>
+  </g>
+  <g transform="translate(410 430)">
+    <rect x="0" y="0" width="250" height="105" rx="10" fill="#faf0d6" stroke="#e5c36b"/>
+    <text x="24" y="38" class="box-title">Agent 2</text>
+    <text x="24" y="68" class="box-text">Policy comparison</text>
+  </g>
+  <g transform="translate(725 430)">
+    <rect x="0" y="0" width="250" height="105" rx="10" fill="#faf0d6" stroke="#e5c36b"/>
+    <text x="24" y="38" class="box-title">Agent 3</text>
+    <text x="24" y="68" class="box-text">Safety review</text>
+  </g>
+  <g transform="translate(1040 430)">
+    <rect x="0" y="0" width="250" height="105" rx="10" fill="#faf0d6" stroke="#e5c36b"/>
+    <text x="24" y="38" class="box-title">Agent 4</text>
+    <text x="24" y="68" class="box-text">Brief drafting</text>
+  </g>
+  <path d="M345 482 H410" class="line-red"/>
+  <path d="M660 482 H725" class="line-red"/>
+  <path d="M975 482 H1040" class="line-red"/>
+  <path d="M1020 325 C1020 365 1165 365 1165 430" class="line-red"/>
+
+  <g transform="translate(260 645)">
+    <rect x="0" y="0" width="410" height="110" rx="10" fill="#e7f2ec" stroke="#8ab79f"/>
+    <text x="24" y="38" class="box-title">Community Validation Gate</text>
+    <text x="24" y="68" class="box-text">Consent, location, evidence, safety,</text>
+    <text x="24" y="91" class="box-text">and mandatory validator notes.</text>
+  </g>
+  <g transform="translate(820 645)">
+    <rect x="0" y="0" width="380" height="110" rx="10" fill="#f7e6e4" stroke="#e2a6a0"/>
+    <text x="24" y="38" class="box-title">Accountability Brief</text>
+    <text x="24" y="68" class="box-text">Validation-backed, status-aware,</text>
+    <text x="24" y="91" class="box-text">institution-ready output.</text>
+  </g>
+  <path d="M1290 482 C1330 610 1195 610 1195 645" class="line-red"/>
+  <path d="M670 700 H820" class="line-green"/>
+  <path d="M460 645 C330 610 230 590 210 535" class="dash"/>
+  <text x="118" y="592" class="box-text">Follow-up loops back when more context is needed.</text>
+</svg>
