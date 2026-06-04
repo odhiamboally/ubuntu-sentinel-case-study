@@ -1,59 +1,42 @@
-# Designing Ubuntu Sentinel: Architecture Decisions and Lessons Learned
+# Designing Ubuntu Sentinel
 
-This is a public, no-source-code case study package for Ubuntu Sentinel.
+By Allan Odhiambo
 
-It is designed to be published as a portfolio page or GitHub Pages site without
-linking to, mirroring, or exposing the private implementation repository.
+This repository hosts a public case study page for Ubuntu Sentinel.
 
-## What This Includes
+Ubuntu Sentinel is community intelligence infrastructure for transformative
+peace: a low-bandwidth, validation-gated system that turns community reports
+into policy-aware accountability outputs.
 
-- Public case study page: `index.html`
-- Architecture diagram asset: `assets/architecture.svg`
-- Public-safe product screenshots: `assets/screenshot-*.svg`
-- Technology stack summary
-- Architecture decisions
+## What The Case Study Covers
+
+- Why Ubuntu Sentinel was built
+- How the intake-to-brief workflow works
+- Architecture diagram
+- Product screenshots
+- Technology stack
+- Design decisions
 - Lessons learned
-- Suggested LinkedIn Featured copy
+- Production direction
 
-## What This Does Not Include
-
-- Source code
-- Private repository links
-- Secrets, API keys, provider credentials, or deployment settings
-- Real reporter data
-- Internal issue trackers, branch history, or implementation diffs
-
-## Publishing Recommendation
-
-Publish this as a separate public GitHub Pages repository, for example:
+## Public URL
 
 ```text
-ubuntu-sentinel-case-study
+https://odhiamboally.github.io/ubuntu-sentinel-case-study/
 ```
 
-Then enable GitHub Pages from the repository root.
-
-Suggested public URL:
-
-```text
-https://<your-github-username>.github.io/ubuntu-sentinel-case-study/
-```
-
-Use that URL as LinkedIn Featured Item #4.
-
-## Suggested LinkedIn Featured Title
+## LinkedIn Featured Title
 
 ```text
 Designing Ubuntu Sentinel: Architecture Decisions and Lessons Learned
 ```
 
-## Suggested LinkedIn Featured Description
+## LinkedIn Featured Description
 
 ```text
-A public architecture case study on designing a low-bandwidth, validation-gated
+A case study on designing Ubuntu Sentinel: a low-bandwidth, validation-gated
 community intelligence platform for transformative peace. Includes architecture,
-product screenshots, stack choices, design decisions, and lessons learned.
-No source code shared.
+screenshots, stack choices, design decisions, and lessons learned.
 ```
 
 ## Local Preview
